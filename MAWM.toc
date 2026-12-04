@@ -1,11 +1,25 @@
-## Interface: 120107, 120105, 120001, 110207
+## Interface: 120107, 120105, 120100, 120001, 110207
 ## Title: |cffffd100MAWM|r — Most Accurate World Map
 ## Notes: Lore-accurate, tectonically realigned 4K Azeroth World Map (Control Center UI, 3 layout modes, live continent scale sliders, ship & zeppelin routes, and 11 client locales)
 ## Notes-ruRU: Лорно-точная геодезическая 4K карта Азерота (панель настроек, 3 режима раскладки, ползунки размеров материков, маршруты кораблей и дирижаблей, 11 локалей)
+## Notes-deDE: Lore-getreue geodätische 4K-Weltkarte von Azeroth (Einstellungsfenster, 3 Layout-Modi, Kontinent-Skalierung, Schiffs- & Zeppelinrouten, 11 Sprachen)
+## Notes-frFR: Carte du monde d'Azeroth 4K fidèle au lore (panneau d'options, 3 modes de disposition, échelle des continents, routes de navires et zeppelins, 11 langues)
+## Notes-esES: Mapa del mundo de Azeroth 4K fiel al lore (panel de opciones, 3 modos de diseño, escala de continentes, rutas de barcos y zepelines, 11 idiomas)
+## Notes-esMX: Mapa del mundo de Azeroth 4K fiel al lore (panel de opciones, 3 modos de diseño, escala de continentes, rutas de barcos y zepelines, 11 idiomas)
+## Notes-itIT: Mappa del mondo di Azeroth 4K fedele alla lore (pannello opzioni, 3 layout, scala continenti, rotte di navi e zeppelin, 11 lingue)
+## Notes-ptBR: Mapa-múndi de Azeroth 4K fiel à lore (painel de opções, 3 modos de layout, escala dos continentes, rotas de navios e zepelins, 11 idiomas)
+## Notes-koKR: 설정에 충실한 4K 아제로스 세계 지도 (설정 패널, 3가지 배치 모드, 대륙 크기 조절, 선박 및 비행선 항로, 11개 언어 지원)
+## Notes-zhCN: 符合正史比例的 4K 艾泽拉斯世界地图（控制面板、3 种布局模式、大陆缩放滑块、航船与飞艇航线、支持全部 11 种客户端语言）
+## Notes-zhTW: 符合正史比例的 4K 艾澤拉斯世界地圖（控制面板、3 種佈局模式、大陸縮放滑桿、航船與飛艇航線、支援全部 11 種客戶端語言）
 ## Author: Gemini (Tiger) | QA & Vision: Anya (Nyarlatocat / 5cr3am1ng5oul)
-## Version: 1.5.1
+## Version: 1.5.2
 ## IconTexture: Interface\AddOns\MAWM\Textures\Logo
+## AddonCompartmentFunc: MAWM_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: MAWM_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: MAWM_OnAddonCompartmentLeave
 ## SavedVariables: MAWM_DB
+## X-Category: Map & Minimap
+## X-Website: https://github.com/nakesreong/MAWM
 ## X-Curse-Project-ID: 1764505
 
 Data.lua

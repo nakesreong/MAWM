@@ -852,7 +852,10 @@ local function RegisterMAWMBlizzardSettings()
     desc:SetWidth(580)
     desc:SetJustifyH("LEFT")
     desc:SetSpacing(4)
-    desc:SetText("Авторы: |cffffd100Gemini (Tiger) & Anya (5cr3am1ng5oul)|r\n\nЛорно-точная 4K карта мира Азерота: 3 режима раскладки (MAWM, Гибрид, Близзард), ползунки масштаба всех 10 материков, интерактивные маршруты кораблей и дирижаблей и 11 локалей клиента.")
+    desc:SetText(L(
+        "Authors: |cffffd100Gemini (Tiger) & Anya (5cr3am1ng5oul)|r\n\nLore-accurate 4K Azeroth World Map: 3 geodesy layout modes (MAWM, Hybrid, Blizzard), live scale sliders for all 10 continents, interactive ship & zeppelin routes with 1-click harbor zoom, and all 11 client locales.",
+        "Авторы: |cffffd100Gemini (Tiger) & Anya (5cr3am1ng5oul)|r\n\nЛорно-точная 4K карта мира Азерота: 3 режима раскладки (MAWM, Гибрид, Близзард), ползунки масштаба всех 10 материков, интерактивные маршруты кораблей и дирижаблей с зумом в 1 клик и 11 локалей клиента."
+    ))
 
     local function CreateQuickBtn(text, x, y, tabIdx)
         local b = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
@@ -868,14 +871,50 @@ local function RegisterMAWMBlizzardSettings()
         return b
     end
 
-    CreateQuickBtn("1. Карта и Раскладка (/mawm)", 16, -115, 1)
-    CreateQuickBtn("2. Размеры материков (Ползунки)", 290, -115, 2)
-    CreateQuickBtn("3. Корабли и Дирижабли (Маршруты)", 16, -157, 3)
+    CreateQuickBtn(L("1. Map & Layout (/mawm)", "1. Карта и Раскладка (/mawm)"), 16, -115, 1)
+    CreateQuickBtn(L("2. Continent Scales (Sliders)", "2. Размеры материков (Ползунки)"), 290, -115, 2)
+    CreateQuickBtn(L("3. Ships & Zeppelins (Routes)", "3. Корабли и Дирижабли (Маршруты)"), 16, -157, 3)
 
     local okCat, category = pcall(_G.Settings.RegisterCanvasLayoutCategory, panel, "MAWM")
     if okCat and category then
         pcall(_G.Settings.RegisterAddOnCategory, category)
         MAWM.settingsCategoryID = category.GetID and category:GetID() or nil
+    end
+end
+
+---------------------------------------------------------------------------------------
+--         BLIZZARD ADDON COMPARTMENT HANDLERS (MINIMAP DROPDOWN MENU)               --
+---------------------------------------------------------------------------------------
+function _G.MAWM_OnAddonCompartmentClick(_, buttonName)
+    if _G.IsShiftKeyDown and _G.IsShiftKeyDown() and MAWM_DB then
+        MAWM_DB.showRoutes = not MAWM_DB.showRoutes
+        MAWM:RefreshMap()
+        MAWM:RefreshConfigUI()
+        return
+    end
+    if buttonName == "RightButton" then
+        MAWM:ToggleConfigWindow(2)
+    else
+        MAWM:ToggleConfigWindow()
+    end
+end
+
+function _G.MAWM_OnAddonCompartmentEnter(_, menuButtonFrame)
+    if not menuButtonFrame then return end
+    local tip = MAWM:EnsureTooltip()
+    tip:SetOwner(menuButtonFrame, "ANCHOR_LEFT", -6, 0)
+    tip:ClearLines()
+    tip:AddLine("|cffffd100MAWM v" .. tostring(MAWM.VERSION) .. "|r — Most Accurate World Map")
+    tip:AddLine(L("|cff55ff55Left-Click:|r Open MAWM Control Center", "|cff55ff55ЛКМ:|r Открыть окно настроек MAWM"), 0.9, 0.9, 0.9)
+    tip:AddLine(L("|cff55ff55Right-Click:|r Continent Scale Sliders", "|cff55ff55ПКМ:|r Ползунки размеров материков"), 0.9, 0.9, 0.9)
+    tip:AddLine(L("|cff55ff55Shift-Click:|r Toggle Ship & Zeppelin Routes", "|cff55ff55Shift+Клик:|r Вкл/выкл маршруты кораблей и дирижаблей"), 0.9, 0.9, 0.9)
+    tip:Show()
+end
+
+function _G.MAWM_OnAddonCompartmentLeave(_, menuButtonFrame)
+    local tip = MAWM.Tooltip
+    if tip and (not menuButtonFrame or tip:GetOwner() == menuButtonFrame) then
+        tip:Hide()
     end
 end
 

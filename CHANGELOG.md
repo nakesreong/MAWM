@@ -1,5 +1,15 @@
 # Changelog — MAWM (Most Accurate World Map)
 
+## [1.5.2] - 2026-12-04
+### Added
+- **Patch `12.1.7` (`Midnight`) Release & Native Addon Compartment Support:**
+  - Updated compatibility metadata and CurseForge release target for live WoW Patch **`12.1.7`** (`120107`) alongside localized `.toc` descriptions across all 11 official client locales.
+  - Added native Blizzard Minimap **Addon Compartment** integration (`Left-Click` Control Center, `Right-Click` Continent Scales, `Shift-Click` Ship & Zeppelin Routes) using the isolated taint-free `MAWM_CustomTooltip`, plus `/mawm minimap` toggle.
+
+### Fixed
+- **Strict 12.1.7 Secret-Value Guard Ordering & Bilingual Blizzard Settings Panel:**
+  - Hardened `SafeNotSecret` guard ordering before boolean evaluation in `SafeOpenWorldMap` for strict `12.1.7` secret-value compliance, and localized the Blizzard `ESC -> Options -> AddOns -> MAWM` summary panel (`EN/RU`).
+
 ## [1.5.1] - 2026-11-21
 ### Added
 - **Interactive Harbor Nodes & 1-Click Port Map Zoom:**

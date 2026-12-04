@@ -317,7 +317,7 @@ end
 MAWM.SafeNotSecret = SafeNotSecret
 
 local function SafeOpenWorldMap(mapID)
-    if not mapID or not SafeNotSecret(mapID) then
+    if not SafeNotSecret(mapID) or not mapID then
         return
     end
     if _G.InCombatLockdown and _G.InCombatLockdown() then
@@ -1511,6 +1511,12 @@ SlashCmdList["MAWM"] = function(msg)
                 return
             end
         end
+    elseif cmd == "minimap" or cmd == "mm" then
+        MAWM_DB.showMinimapButton = (MAWM_DB.showMinimapButton == false) and true or false
+        if MAWM.UpdateMinimapButtonVisibility then
+            MAWM:UpdateMinimapButtonVisibility()
+        end
+        return
     elseif cmd == "open" or cmd == "map" then
         MAWM_DB.enabled = true
         SafeOpenWorldMap(AZEROTH_MAP_ID)
