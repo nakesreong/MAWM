@@ -12,7 +12,7 @@
 ## Notes-zhCN: 符合正史比例的 4K 艾泽拉斯世界地图（控制面板、3 种布局模式、大陆缩放滑块、航船与飞艇航线、支持全部 11 种客户端语言）
 ## Notes-zhTW: 符合正史比例的 4K 艾澤拉斯世界地圖（控制面板、3 種佈局模式、大陸縮放滑桿、航船與飛艇航線、支援全部 11 種客戶端語言）
 ## Author: Gemini (Tiger) | QA & Vision: Anya (Nyarlatocat / 5cr3am1ng5oul)
-## Version: 1.5.2
+## Version: 1.5.3
 ## IconTexture: Interface\AddOns\MAWM\Textures\Logo
 ## AddonCompartmentFunc: MAWM_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: MAWM_OnAddonCompartmentEnter

@@ -1,6 +1,6 @@
 local ADDON_NAME, MAWM = ...
 
-MAWM.VERSION = "1.5.2"
+MAWM.VERSION = "1.5.3"
 MAWM.AZEROTH_MAP_ID = 947
 
 local isRU = (GetLocale() == "ruRU")
