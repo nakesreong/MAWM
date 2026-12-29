@@ -5,6 +5,7 @@ ignore:
   - .github
   - .gitignore
   - .ref_addons
+  - scripts
   - CURSEFORGE_DESCRIPTION.md
   - DEVELOPMENT_GUIDE.md
   - ROADMAP_PINS_AND_4K_REMASTER.md
